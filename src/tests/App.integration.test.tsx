@@ -8,7 +8,7 @@
  *   23.6 – Voice assistant speaks on activation; shows fallback when Speech API absent
  */
 
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import App from '../App';
 
