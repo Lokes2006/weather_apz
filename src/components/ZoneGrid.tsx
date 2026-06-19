@@ -10,10 +10,9 @@ interface ZoneGridProps {
 export default function ZoneGrid({ zones, selectedZone, onSelectZone }: ZoneGridProps) {
   return (
     <div className="glass-card">
-      <h2 className="text-slate-200 font-semibold mb-3 text-sm uppercase tracking-wider">
-        Chennai Zones
-      </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+      <h2 className="text-slate-400 font-semibold mb-3 text-xs uppercase tracking-wider">Chennai Zones</h2>
+      {/* 2-column grid — perfect for mobile */}
+      <div className="grid grid-cols-2 gap-2">
         {zones.map((zone) => (
           <ZoneCard
             key={zone.id}

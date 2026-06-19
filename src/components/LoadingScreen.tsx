@@ -1,35 +1,31 @@
 import { Cpu } from 'lucide-react';
 
-/**
- * Full-viewport loading overlay shown during the initial ~2s data fetch.
- * Uses the `.spin-slow` CSS class from index.css for the 3s rotation animation.
- */
 function LoadingScreen() {
   return (
     <div
-      className="
-        fixed inset-0 z-50
-        min-h-screen w-full
-        flex items-center justify-center
-        bg-gray-950
-      "
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950"
       aria-live="polite"
       aria-label="Loading"
     >
-      {/* Semi-transparent glassmorphism overlay */}
-      <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" />
-
-      {/* Centred content */}
-      <div className="relative z-10 flex flex-col items-center gap-6">
-        {/* Spinning Cpu icon */}
-        <div className="w-16 h-16 text-cyan-400 spin-slow">
-          <Cpu className="w-full h-full" strokeWidth={1.5} />
+      <div className="flex flex-col items-center gap-5">
+        {/* App icon */}
+        <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-cyan-500/30 to-blue-600/30 border border-cyan-500/20 flex items-center justify-center">
+          <Cpu className="w-10 h-10 text-cyan-400 spin-slow" strokeWidth={1.5} />
         </div>
-
-        {/* Status text */}
-        <p className="text-slate-400 text-sm font-medium tracking-wide">
-          Initialising Telemetry…
-        </p>
+        <div className="text-center">
+          <p className="text-white font-bold text-lg">Mazhai Analytica</p>
+          <p className="text-slate-500 text-xs mt-1">Loading weather data…</p>
+        </div>
+        {/* Progress dots */}
+        <div className="flex gap-1.5">
+          {[0, 0.2, 0.4].map((delay, i) => (
+            <div
+              key={i}
+              className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce"
+              style={{ animationDelay: `${delay}s` }}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
